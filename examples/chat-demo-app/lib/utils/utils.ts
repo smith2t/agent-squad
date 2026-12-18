@@ -1,7 +1,5 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { writeFileSync } from 'fs';
-import { resolve } from 'path';
 import { v4 as uuidv4 } from 'uuid';
 
 export abstract class Utils {
@@ -47,20 +45,6 @@ export function generateFileBufferMap(files: Buffer[]) {
   files.forEach(file => tempBufferMap[uuidv4()] = file);
 
   return tempBufferMap;
-}
-
-/**
-* Writes a set of files to a specified directory. This is used for creating a
-* temp directory for the contents of the assets that need to be uploaded to S3
-*
-* @param dirPath - The path of the directory where the files will be written.
-* @param files - A map of file names to file buffers, representing the files to be written.
-*/
-export function writeFilesToDir(dirPath: string, files: FileBufferMap) {
-  for (const [fileName, fileBuffer] of Object.entries(files)) {
-      const filePath = resolve(dirPath, fileName);
-      writeFileSync(filePath, fileBuffer);
-  }
 }
 
 /**
