@@ -47,10 +47,9 @@ export class AgentOverlapAnalyzer {
     const tfidf = new TfIdf();
 
     // Preprocess descriptions and add to TF-IDF
-    const _preprocessedDescriptions = agentDescriptions.map((description) => {
+    agentDescriptions.forEach((description) => {
       const tokens = removeStopwords(description.toLowerCase().split(/\W+/));
       tfidf.addDocument(tokens);
-      return tokens;
     });
 
     const overlapResults: { [key: string]: OverlapResult } = {};
