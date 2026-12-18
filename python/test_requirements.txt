@@ -1,5 +1,4 @@
 pytest
-coverage
 boto3
 anthropic
 moto

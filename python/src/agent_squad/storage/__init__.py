@@ -4,9 +4,6 @@ Storage implementations for chat history.
 from .chat_storage import ChatStorage
 from .in_memory_chat_storage import InMemoryChatStorage
 
-_AWS_AVAILABLE = False
-_SQL_AVAILABLE = False
-
 try:
     from .dynamodb_chat_storage import DynamoDbChatStorage
     _AWS_AVAILABLE = True
